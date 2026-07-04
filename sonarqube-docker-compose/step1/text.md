@@ -26,6 +26,10 @@ services:
       SONAR_JDBC_URL: jdbc:postgresql://db:5432/sonar
       SONAR_JDBC_USERNAME: sonar
       SONAR_JDBC_PASSWORD: sonar
+      # JVM heap limits - biar nggak makan resource berlebihan di environment lab
+      SONAR_CE_JAVAOPTS: "-Xmx512m -Xms128m"
+      SONAR_WEB_JAVAOPTS: "-Xmx512m -Xms128m"
+      SONAR_SEARCH_JAVAOPTS: "-Xmx512m -Xms512m"
     ports:
       - "9000:9000"
     volumes:
@@ -36,6 +40,9 @@ services:
       nofile:
         soft: 65536
         hard: 65536
+    cpus: "1.5"
+    mem_limit: 2g
+    mem_reservation: 1g
     restart: unless-stopped
 
   db:
@@ -47,6 +54,8 @@ services:
       POSTGRES_DB: sonar
     volumes:
       - postgresql_data:/var/lib/postgresql/data
+    cpus: "0.5"
+    mem_limit: 512m
     restart: unless-stopped
 
 volumes:
