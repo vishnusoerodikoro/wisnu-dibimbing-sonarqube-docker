@@ -1,0 +1,36 @@
+{
+  "title": "SonarQube + GitLab CI dengan Docker Compose",
+  "description": "Deploy SonarQube menggunakan Docker Compose dan integrasikan dengan pipeline CI untuk code quality scanning",
+  "details": {
+    "steps": [
+      {
+        "title": "Setup Docker Compose",
+        "text": "step1/text.md"
+      },
+      {
+        "title": "Konfigurasi & Jalankan Project Analysis",
+        "text": "step2/text.md"
+      },
+      {
+        "title": "Quality Gate & Cleanup",
+        "text": "step3/text.md"
+      }
+    ],
+    "intro": {
+      "text": "intro.md"
+    },
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu:2204"
+  },
+  "environment": {
+    "uilayout": "terminal",
+    "showdashboard": true,
+    "dashboards": [
+      { "name": "SonarQube", "port": 9000 }
+    ]
+  }
+}
